@@ -156,8 +156,8 @@ static bool g_frontierWasRun = false;
 static double g_frontierWarmupSec = 300.0; // default warmup duration before answering
 static double g_mistralDelay = 20.0;
 static bool g_shutdownAfterAnswer = false; // stop node after answering by default
-// Optional API key provided via ROS param (fallback if env not set)
-static std::string g_mistralApiKey = "m1hdTXLDZrNskFQbKjpupHd3ClRnZXAY";
+// Optional API key provided via ROS param (fallback if env not set; leave empty in source)
+static std::string g_mistralApiKey = "";
 // Clear detection log at first question if frontier has not run yet
 static bool g_clearDetectOnFreshSession = true;
 static std::string g_detectClearService = "/paired_detect_and_depth/clear_object_list";
@@ -1111,7 +1111,7 @@ int main(int argc, char **argv)
   nhPrivate.param("frontier_warmup_sec", g_frontierWarmupSec, g_frontierWarmupSec);
   nhPrivate.param("shutdown_after_answer", g_shutdownAfterAnswer, g_shutdownAfterAnswer);
   // Optional: Mistral API key via ROS param as fallback to environment
-  nhPrivate.param<std::string>("mistral_api_key", g_mistralApiKey, std::string("m1hdTXLDZrNskFQbKjpupHd3ClRnZXAY"));
+  nhPrivate.param<std::string>("mistral_api_key", g_mistralApiKey, std::string(""));
   nhPrivate.param("clear_detect_on_fresh_session", g_clearDetectOnFreshSession, g_clearDetectOnFreshSession);
   nhPrivate.param("detect_clear_service", g_detectClearService, g_detectClearService);
 

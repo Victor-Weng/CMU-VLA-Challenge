@@ -1,0 +1,121 @@
+{
+  "preset": "local",
+  "device": "cpu",
+  "elapsed_sec": 198.9,
+  "num_scenes": 15,
+  "held_out_test_scenes": [
+    "livingroom_1",
+    "office_1",
+    "studio"
+  ],
+  "num_train_tasks": 96,
+  "num_test_tasks": 24,
+  "grounding": {
+    "num_object_ref_tasks": 9,
+    "coco80_top1_acc": 0.0,
+    "open_vocab_3d_top1_acc": 0.6666666666666666
+  },
+  "world_model_eval": {
+    "open_loop_horizon": 9,
+    "progress_rmse_m": 0.16999022662639618,
+    "collision_auroc": 0.9097929936305732,
+    "test_collision_rate": 0.03086419776082039
+  },
+  "training": {
+    "contrastive_final_loss": 1.1397031545639038,
+    "rssm_loss_history": [
+      1.5719,
+      1.1952,
+      1.0093,
+      0.9915,
+      1.0416,
+      1.0425,
+      0.8959,
+      0.8881,
+      0.7843,
+      0.7553,
+      0.7516,
+      0.7758,
+      0.6904,
+      0.7037,
+      0.7149,
+      0.6771,
+      0.6697,
+      0.69
+    ],
+    "diffusion_loss_history": [
+      0.121,
+      0.0312,
+      0.0267,
+      0.0254,
+      0.0224,
+      0.0204,
+      0.0205,
+      0.0197,
+      0.0197,
+      0.0183,
+      0.0177,
+      0.0176,
+      0.0174,
+      0.0166,
+      0.0164,
+      0.0164,
+      0.0155,
+      0.0155,
+      0.0159,
+      0.016,
+      0.0145,
+      0.0146,
+      0.015,
+      0.0156,
+      0.0151,
+      0.0139,
+      0.0142,
+      0.0145
+    ],
+    "policy_train_samples": 1546,
+    "wm_train_sequences": 288
+  },
+  "navigation_benchmark": [
+    {
+      "method": "original_coco_heuristic",
+      "num_episodes": 24,
+      "success_rate": 0.0,
+      "spl": 0.0,
+      "mean_collisions": 7.541666666666667,
+      "mean_final_dist_m": 5.057303527990977,
+      "livingroom1_real_mesh_sr": 0.0,
+      "mean_latency_ms": 1.2949360301718116
+    },
+    {
+      "method": "open_vocab_astar",
+      "num_episodes": 24,
+      "success_rate": 0.25,
+      "spl": 0.22376978173784345,
+      "mean_collisions": 0.0,
+      "mean_final_dist_m": 3.3325671879574656,
+      "livingroom1_real_mesh_sr": 0.25,
+      "mean_latency_ms": 5.583286782700184
+    },
+    {
+      "method": "vla_diffusion_only",
+      "num_episodes": 24,
+      "success_rate": 0.2916666666666667,
+      "spl": 0.24608140893498417,
+      "mean_collisions": 18.541666666666668,
+      "mean_final_dist_m": 3.5311055462807417,
+      "livingroom1_real_mesh_sr": 0.25,
+      "mean_latency_ms": 15.656417583958135
+    },
+    {
+      "method": "vla_diffusion_rssm_mpc",
+      "num_episodes": 24,
+      "success_rate": 0.25,
+      "spl": 0.11349326760408159,
+      "mean_collisions": 14.208333333333334,
+      "mean_final_dist_m": 3.6630053209761777,
+      "livingroom1_real_mesh_sr": 0.5,
+      "mean_latency_ms": 43.750478145429994
+    }
+  ]
+}
